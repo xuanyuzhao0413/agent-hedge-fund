@@ -1,0 +1,14 @@
+schema_version: 2
+name: daily-momentum
+strategies:
+  - name: momentum
+    blend: {mode: long_only}
+    models:
+      - name: momentum
+        params: {lookback_sessions: 20}
+risk:
+  max_position_pct: 0.35
+  max_gross_exposure: 1.0
+capital: 100000
+rebalance: weekly
+benchmark: SPY

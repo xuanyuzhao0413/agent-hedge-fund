@@ -1,0 +1,30 @@
+# An example mandate. Specs are data: the fund builder (aihf),
+# a chat LLM, and the strategy generator all emit this same format.
+#
+# Note there are no tickers here. A mandate is the DESK — its strategies,
+# staff, risk, capital, and cadence — and can be pointed at any names; the
+# universe is fixed when you backtest or deploy it (--universe).
+#
+#   aihf backtest ~/.hedge-fund/mandates/example.yaml --universe AAPL,MSFT
+#   aihf paper create alpha --mandate ~/.hedge-fund/mandates/example.yaml --universe AAPL,MSFT
+#   aihf paper tick alpha
+#
+schema_version: 2
+name: example-fund
+strategies:
+  - name: price-research
+    blend: {mode: long_only}
+    weight: 0.6               # capital slice, relative to sibling strategies
+    models:
+      - name: market_analyst
+  - name: price-momentum
+    blend: {mode: long_only}
+    weight: 0.4
+    models:
+      - name: momentum
+risk:
+  max_position_pct: 0.25      # master risk: no single name above 25% of equity
+  max_gross_exposure: 1.0     # unlevered, across the netted book
+capital: 100000
+rebalance: weekly             # daily | weekly | monthly — how often the fund trades
+benchmark: SPY                # measured against; also the backtest's trading-day grid

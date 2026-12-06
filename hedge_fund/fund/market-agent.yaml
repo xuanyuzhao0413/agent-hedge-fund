@@ -1,0 +1,14 @@
+schema_version: 2
+name: market-agent
+strategies:
+  - name: technical-research
+    blend: {mode: long_only}
+    models:
+      - name: market_analyst
+        params: {lookback_sessions: 20}
+risk:
+  max_position_pct: 0.35
+  max_gross_exposure: 1.0
+capital: 100000
+rebalance: weekly
+benchmark: SPY
